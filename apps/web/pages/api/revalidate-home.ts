@@ -1,5 +1,7 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 
+import { isValidSecret } from '../../utils/isValidSecret'
+
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse,
@@ -9,7 +11,7 @@ export default async function handler(
   }
 
   const secret = req.headers.authorization?.split(' ')[1]
-  if (secret !== process.env.REVALIDATE_SECRET) {
+  if (!isValidSecret(secret, process.env.REVALIDATE_SECRET)) {
     return res.status(401).json({ message: 'Invalid token' })
   }
 
